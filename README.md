@@ -11,6 +11,7 @@ Platform-specific third-party tools for Leandre projects, packaged as
 | ExifTool | 13.63 | `exiftool` (launcher), `exiftool-runtime/` (application and libraries) |
 | Perl | 5.44.0 | `perl/bin/perl` and `perl/lib/5.44.0/` |
 | Archive::Zip | 1.68 | `perl/lib/5.44.0/Archive/` (ExifTool ZIP/DOCX support) |
+| pdftoppm (Poppler) | 26.12.0 | `pdftoppm` (launcher), `pdftoppm-runtime/` (executable, fonts.conf, Liberation and DejaVu fonts) |
 
 ExifTool uses the included portable Perl runtime; system Perl is not required.
 The launcher preserves arguments and exit status and resolves its runtime relative
@@ -34,6 +35,12 @@ and `scripts/exiftool_sqlite.py`; original developer inputs are preserved.
 | `darwin-arm64.tar.gz` | macOS 15+ on Apple Silicon |
 
 Alpine/musl, Windows, and macOS Intel are not supported.
+`pdftoppm` additionally requires glibc 2.28 or later on Linux (Ubuntu 18.04 is
+not supported for this tool). Its launcher ignores the host font configuration:
+non-embedded fonts (Helvetica, Arial, Times, Courier...) are drawn with the
+bundled metric-compatible Liberation fonts, and other text falls back to DejaVu Sans.
+Its font cache lives under `$XDG_CACHE_HOME` or `~/.cache/fontconfig`; with neither
+set, fonts are scanned on each run and fontconfig prints a warning on stderr.
 See [upstream Perl support](licenses/relocatable-perl/SUPPORT.md).
 
 ## Installation
@@ -93,6 +100,8 @@ node_modules/@leandredev/leandre-vendors-bin/bin/
 ├── exiftool
 ├── exiftool-runtime/
 ├── perl/
+├── pdftoppm
+├── pdftoppm-runtime/
 ├── licenses/
 ├── THIRD_PARTY_LICENSES.md
 └── manifest.json
@@ -103,9 +112,10 @@ Developers invoke the executables directly:
 ```sh
 ./node_modules/@leandredev/leandre-vendors-bin/bin/pandoc --version
 ./node_modules/@leandredev/leandre-vendors-bin/bin/exiftool -ver
+./node_modules/@leandredev/leandre-vendors-bin/bin/pdftoppm -v
 ```
 
-The runtime directories must remain next to the ExifTool launcher.
+The runtime directories must remain next to the ExifTool and pdftoppm launchers.
 
 ## Reduced ExifTool distribution
 
@@ -215,6 +225,11 @@ Preserve the executable permission:
 ```sh
 chmod +x artifact-src/{linux-x64,linux-arm64,darwin-arm64}/new-tool
 ```
+
+`pdftoppm` is compiled from pinned sources rather than downloaded: run
+`scripts/build-pdftoppm.sh <platform> artifact-src/<platform>` for each platform;
+it writes the launcher and `pdftoppm-runtime/`. Linux targets build in Docker (`manylinux_2_28`); `darwin-arm64` builds
+natively on an Apple Silicon Mac with the Command Line Tools and CMake.
 
 Include any shared libraries, modules or portable runtime the tool requires in
 these directories too. Relative launchers must resolve dependencies next to

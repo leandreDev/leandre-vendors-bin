@@ -41,13 +41,21 @@ test/
 │   └── pandoc.md
 ├── exiftool/
 │   └── binaire.spec.ts
-└── pandoc/
+├── pandoc/
+│   └── binaire.spec.ts
+└── pdftoppm/
     └── binaire.spec.ts
 ```
 
 Each tool gets its own directory with `binaire.spec.ts`. Shared fixture files
 live in `test/resources/`. The container discovers `test/*/*.spec.ts` automatically. Use
 Node's built-in test runner and assertions; no additional test framework is needed.
+
+pdftoppm tests verify the bundled Poppler version, render only the first page of
+`resources/pdf1.pdf` to a JPEG scaled to 1200 pixels wide (checking its frame
+size), check that the page content is drawn in a PPM rendering, draw text set in
+a non-embedded Helvetica with the bundled fonts and an empty environment, and
+require a corrupted copy of the PDF to fail without producing an image.
 
 ## Local execution
 

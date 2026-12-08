@@ -34,7 +34,7 @@ async function verifyBundle(directory, platform) {
 }
 
 async function makeExecutable(directory) {
-  for (const name of ['pandoc', 'exiftool', 'perl/bin/perl']) {
+  for (const name of ['pandoc', 'exiftool', 'perl/bin/perl', 'pdftoppm', 'pdftoppm-runtime/pdftoppm']) {
     await fs.chmod(path.join(directory, name), 0o755);
   }
 }
@@ -71,7 +71,7 @@ async function install() {
     await makeExecutable(extracted);
     await fs.rm(destination, { recursive: true, force: true });
     await fs.rename(extracted, destination);
-    console.log(`Installed Pandoc and ExifTool with bundled Perl for ${platform.name}.`);
+    console.log(`Installed Pandoc, ExifTool with bundled Perl and pdftoppm for ${platform.name}.`);
   } finally {
     await fs.rm(temporary, { recursive: true, force: true });
   }

@@ -60,7 +60,8 @@ def build(platform):
             if not keep_exiftool_file(relative):
                 continue
             files[relative.as_posix()] = (file.read_bytes(), 0o755 if file.stat().st_mode & 0o111 else 0o644)
-    for required in ('pandoc', 'exiftool', 'perl/bin/perl', 'exiftool-runtime/exiftool'):
+    for required in ('pandoc', 'exiftool', 'perl/bin/perl', 'exiftool-runtime/exiftool', 'pdftoppm',
+                     'pdftoppm-runtime/pdftoppm', 'pdftoppm-runtime/fonts.conf'):
         if required not in files:
             raise ValueError(f'Missing required input: {source}/{required}')
     add_sqlite_reader(files)

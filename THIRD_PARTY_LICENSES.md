@@ -95,6 +95,51 @@ Windows and macOS Intel binaries are not included.
 - The upstream relocatable-perl build scripts linked above describe the static
   build and can be used to rebuild Perl against a modified libxcrypt.
 
+## pdftoppm (Poppler 26.12.0)
+
+- Files: the `pdftoppm` launcher and `pdftoppm-runtime/` (executable,
+  `fonts.conf` and fonts), distributed in `linux-x64.tar.gz`,
+  `linux-arm64.tar.gz` and `darwin-arm64.tar.gz`. Only this Poppler utility is
+  bundled.
+- Copyright 2005-2026 The Poppler Developers; copyright 1996-2011, 2022 Glyph &
+  Cog, LLC (Xpdf). Contributors are listed in `licenses/poppler/AUTHORS`.
+- License: GNU General Public License, version 2 (`GPL-2.0-only`); the Xpdf
+  code is also available under version 3. See `licenses/poppler/COPYING`,
+  `licenses/poppler/COPYING3` and `licenses/poppler/README-XPDF`.
+- Project: https://poppler.freedesktop.org
+- Source archive: https://poppler.freedesktop.org/poppler-26.12.0.tar.xz
+- Built from unmodified sources by `scripts/build-pdftoppm.sh` in this
+  repository, with the Splash renderer only. Fontconfig reads only the bundled
+  `pdftoppm-runtime/fonts.conf`, which substitutes non-embedded fonts with the
+  bundled fonts listed below.
+- Statically linked libraries, built from unmodified sources by the same script:
+  - FreeType 2.15.0, used under the GNU GPL version 2 option of its dual license;
+    see `licenses/freetype/LICENSE.TXT` and `licenses/freetype/FTL.TXT`.
+    Source: https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz
+  - libjpeg-turbo 3.2.1, IJG and Modified BSD licenses; this software is based
+    in part on the work of the Independent JPEG Group. See
+    `licenses/libjpeg-turbo/LICENSE.md` and `licenses/libjpeg-turbo/README.ijg`.
+    Source: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.2.1
+  - zlib 1.4, zlib license; see `licenses/zlib/LICENSE`.
+    Source: https://github.com/madler/zlib/releases/tag/v1.4
+  - Fontconfig 2.16.0, MIT-style license; see `licenses/fontconfig/COPYING`.
+    Source: https://www.freedesktop.org/software/fontconfig/release/fontconfig-2.16.0.tar.xz
+  - Expat 2.11.0, MIT license; see `licenses/expat/COPYING`.
+    Source: https://github.com/libexpat/libexpat/releases/tag/R_2_11_0
+- Bundled fonts, unmodified, in `pdftoppm-runtime/fonts/`:
+  - Liberation Fonts 2.1.5 (Sans, Serif and Mono, 12 files), SIL Open Font
+    License 1.1; see `licenses/liberation-fonts/LICENSE`.
+    Source: https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5
+  - DejaVu Sans 2.37 (`DejaVuSans.ttf`, `DejaVuSans-Bold.ttf`), Bitstream Vera
+    and Arev licenses, DejaVu changes in the public domain; see
+    `licenses/dejavu-fonts/LICENSE`.
+    Source: https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37
+- Linux binaries are built in the `manylinux_2_28` image and require glibc 2.28
+  or later; libstdc++ and libgcc are linked statically. The macOS binary uses
+  the system C++ runtime.
+- Complete sources of Poppler and the linked libraries are retained in the
+  `third-party-sources.tar.gz` release asset. No source archive is installed.
+
 Runtime notice paths above are relative to the installed package’s `bin/`
 directory. Repository-only source archives are explicitly identified.
 No duplicate license tree is included at the npm package root.
